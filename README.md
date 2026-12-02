@@ -1,120 +1,76 @@
-<p align="center">
-  <img src="assets/banner.png.png" width="100%">
-</p>
+![Bot da Família Royal: atendimento e gestão no Discord](assets/royal-readme-banner.png)
 
-# 🤖 Discord Bot
+# Bot da Família Royal
 
-Um bot multifuncional para servidores Discord desenvolvido em Python utilizando Discord.py.
+Bot oficial da **Família Royal**, feito em Python para organizar o atendimento, a moderação e as interações da comunidade no Discord. A equipe acompanha cada ticket da abertura até a avaliação, e os membros podem votar, entrar em sorteios e escolher quais avisos querem receber.
 
-## ✨ Funcionalidades
+**Python · discord.py · PostgreSQL**
 
-### 🎫 Sistema de Tickets
-- Criação automática de tickets
-- Fechamento de tickets
-- Organização por categorias
-- Registro de ações
+## Funcionalidades
 
-### 🎉 Sistema de Sorteios
-- Criação de sorteios
-- Participação automática
-- Encerramento automático
-- Escolha de vencedores
+| Módulo | O que você pode fazer |
+| --- | --- |
+| [Tickets](cogs/tickets.py) | Abrir chamados por categoria, encaminhar para a equipe e consultar o histórico. Ao fechar, a equipe pode gerar a transcrição, e o membro pode avaliar o atendimento. As avaliações alimentam o ranking dos atendentes. |
+| [Sorteios](cogs/sorteios.py) | Participar por botão e consultar as próprias entradas. A equipe pode ver participantes e estatísticas, encerrar antes do prazo ou sortear novos ganhadores. |
+| [Enquetes](cogs/enquetes.py) | Votar por botões em enquetes com duração definida. Quem tem permissão também pode encerrar a votação antes do prazo. |
+| [Notificações](cogs/notificacoes.py) | Escolher quais avisos receber pelo painel de cargos de notificação. |
+| [Moderação](cogs/moderacao.py) | Aplicar e consultar advertências, remover registros e gerenciar banimentos. |
 
-### 🛡️ Sistema de Moderação
-- Advertências
-- Controle de usuários
-- Registro de ações administrativas
+## Prévia dos painéis
 
-### 🔔 Sistema de Notificações
-- Envio de avisos
-- Sistema de anúncios
-- Configuração de canais específicos
+As imagens abaixo ilustram os fluxos do bot. Os dados são fictícios e não incluem mensagens ou informações de membros.
 
-### 👤 Sistema de Perfil
-- Perfil de usuário
-- Estatísticas
-- Informações armazenadas em banco de dados
+### Atendimento
 
-### 🎖️ Sistema de Cargos
-- Gerenciamento automático de cargos
-- Cargos bônus
-- Controle de permissões
+![Prévia ilustrativa do painel de tickets, com as categorias Dúvidas, Denúncias, Patrocínios e Outros](assets/royal-preview-tickets.svg)
 
----
+### Sorteios
 
-## 🛠️ Tecnologias Utilizadas
+![Prévia ilustrativa do painel de sorteios, com botões de participação, consulta de entradas e administração](assets/royal-preview-sorteios.svg)
 
-- Python 3.13
-- Discord.py
-- PostgreSQL
-- Asyncio
-- JSON
+## Comandos de referência
 
----
+| Ação | Comando |
+| --- | --- |
+| Publicar o painel de tickets | `/ticket` |
+| Criar ou consultar sorteios | `/sorteio`, `/sorteios-ativos` |
+| Criar ou encerrar uma enquete | `/enquete`, `/enquete-encerrar` |
+| Publicar o painel de notificações | `!painel_notificacoes` ou `/painel_notificacoes` |
+| Aplicar ou consultar advertências | `/warn`, `/warnings` |
 
-## 📁 Estrutura do Projeto
+O prefixo configurado é `!`. Esta versão também registra comandos slash; a disponibilidade de cada comando depende das permissões no servidor.
 
-```text
-discord-bot/
-│
-├── cogs/
-│   ├── moderacao.py
-│   ├── notificacoes.py
-│   ├── sorteios.py
-│   ├── tickets.py
-│   ├── cargos.py
-│   └── perfis.py
-│
-├── utils/
-├── main.py
-├── requirements.txt
-└── README.md
-```
+## Executar em outro servidor
 
----
+Tenha Python, um banco PostgreSQL e um aplicativo de bot no Discord.
 
-## 🚀 Instalação
+1. Clone o repositório e instale as dependências:
 
-Clone o repositório:
+   ```bash
+   git clone https://github.com/eusants01/discord-bot.git
+   cd discord-bot
+   python -m venv .venv
+   # Ative o ambiente virtual antes de instalar:
+   python -m pip install -r requirements.txt
+   ```
 
-```bash
-git clone https://github.com/eusants01/discord-bot.git
-```
+2. Crie um arquivo `.env` local com estas variáveis:
 
-Entre na pasta:
+   ```dotenv
+   DISCORD_TOKEN=seu_token_do_bot
+   DATABASE_URL=postgresql://usuario:senha@host:5432/banco
+   ```
 
-```bash
-cd discord-bot
-```
+   Não envie o `.env` nem credenciais para o GitHub.
 
-Instale as dependências:
+3. Ajuste os IDs de servidor, canais e cargos em [`main.py`](main.py) e nos [módulos](cogs/) que você pretende usar. No Portal de Desenvolvedores do Discord, habilite **Server Members Intent** e **Message Content Intent**, que o código solicita. Dê ao bot apenas as permissões necessárias para os módulos que você ativar.
 
-```bash
-pip install -r requirements.txt
-```
+4. Inicie o bot:
 
-Configure o token do bot e execute:
+   ```bash
+   python main.py
+   ```
 
-```bash
-python main.py
-```
----
+## Desenvolvimento
 
-## 📈 Status do Projeto
-
-✅ Em desenvolvimento ativo
-
-Última atualização: Maio/2026
-
----
-
-## 👨‍💻 Desenvolvedor
-
-Daniel / Sants
-
-Estudante de Engenharia de Software
-
-GitHub: https://github.com/eusants01
-LinkedIn: https://linkedin.com/in/daniel-candido-a74822264
-
-⭐ Se este projeto te ajudou, considere deixar uma estrela no repositório.
+Desenvolvido por **Daniel (Sants)**, estudante de Engenharia de Software. [GitHub](https://github.com/eusants01) · [LinkedIn](https://linkedin.com/in/daniel-candido-a74822264)
